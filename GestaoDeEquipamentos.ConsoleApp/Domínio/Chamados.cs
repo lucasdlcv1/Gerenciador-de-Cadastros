@@ -5,8 +5,7 @@ namespace GestaoDeEquipamentos.ConsoleApp;
 
 public class Chamados
 {
-
-    public IdentifierCase
+    public int id;
 
     public string titulo;
 
@@ -16,3 +15,5 @@ public class Chamados
 
     public Equipamento equipamento;
 }
+
+
