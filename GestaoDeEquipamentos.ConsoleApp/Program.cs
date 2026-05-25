@@ -1,28 +1,24 @@
 ﻿using System.Data;
-using GestaoDeEquipamentos.ConsoleApp;
+using GestaoDeEquipamentos.ConsoleApp.Dominio;
+using GestaoDeEquipamentos.ConsoleApp.Apresentacao;
+using GestaoDeEquipamentos.ConsoleAp.Dominio;
 
 DateTime dataAgora = DateTime.Now;
 
-int ContadordeIDEquipamentos = 1;
 
-Equipamento[] equipamentosSalvos = new Equipamento[100];
 
 int contadorIDChamados = 1;
 Chamados[] chamadosSalvos = new Chamados[100];
 
+TelaPrincipal telaPrincipal = new TelaPrincipal();
+
+telaEquipamento telaEquipamento = new telaEquipamento();
+
 while (true)
 {
-    //Console.Clear();
-    Console.WriteLine("---------------------------------");
-    Console.WriteLine("Gestão de Equipamentos");
-    Console.WriteLine("---------------------------------");
-    Console.WriteLine("1 - Controle de equipamentos");
-    Console.WriteLine("2 - Contole de chamados");
-    Console.WriteLine("S - Sair");
-    Console.WriteLine("---------------------------------");
-    Console.Write("> ");
 
-    string opcaoMenuPrincipal = Console.ReadLine()?.ToUpper();
+    string? opcaoMenuPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
+
 
     if (opcaoMenuPrincipal == "S")
     {
@@ -32,193 +28,32 @@ while (true)
 
     if (opcaoMenuPrincipal == "1")
     {
+        string? opcaoMenu = telaEquipamento.obterOpcaoMenu();
 
-        while (true)
+        if (opcaoMenu == "S")
         {
-            //Console.Clear();
-            Console.WriteLine("---------------------------------");
-            Console.WriteLine("Gestão de Equipamentos");
-            Console.WriteLine("---------------------------------");
-            Console.WriteLine("1 - Cadastrar equipamento");
-            Console.WriteLine("2 - Editar equipamento");
-            Console.WriteLine("3 - Excluir equipamento");
-            Console.WriteLine("4 - Visualizar equipamentos");
-            Console.WriteLine("S - Sair");
-            Console.WriteLine("---------------------------------");
-            Console.Write("> ");
-            string? opcaoMenu = Console.ReadLine()?.ToUpper();
-
-            if (opcaoMenu == "S")
-            {
-                //Console.Clear();
-                break;
-            }
-
-            if (opcaoMenu == "1")
-            {
-                Console.WriteLine("---------------------------------");
-                Console.WriteLine("Cadastro do Equipamento");
-                Console.WriteLine("---------------------------------");
-                Console.Write("Digite o nome do equipamento: ");
-                string nome = Console.ReadLine();
-
-                Console.Write("Digite o preco de aquisicao do equipamento: ");
-                decimal precoAquisicao = Convert.ToDecimal(Console.ReadLine());
-
-                Console.Write("Digite a data de fabricacao do equipamento: ");
-                DateTime dataFabricacao = DateTime.Parse(Console.ReadLine());
-
-                Equipamento equipamento = new Equipamento();
-                equipamento.id = ContadordeIDEquipamentos++;
-                equipamento.nome = nome;
-                equipamento.precoAquisicao = precoAquisicao;
-                equipamento.dataFabricacao = dataFabricacao;
-
-                for (int i = 0; i < equipamentosSalvos.Length; i++)
-                {
-                    if (equipamentosSalvos[i] == null)
-                    {
-                        equipamentosSalvos[i] = equipamento;
-                        break;
-                    }
-
-                    Console.WriteLine($"O equipamento{equipamento.nome} foi cadastrado com sucesso.");
-                    Console.ReadLine();
-                }
-            }
-            else if (opcaoMenu == "2")
-            {
-                Console.WriteLine("---------------------------------");
-                Console.WriteLine("Edicão de Equipamentos");
-                Console.WriteLine("---------------------------------");
-
-                Console.WriteLine(
-            "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
-            "Id", "Nome", "Preco de Aquisicao", "Data de Fabricacao"
-        );
-
-                for (int i = 0; i < equipamentosSalvos.Length; i++)
-                {
-                    Equipamento eq = equipamentosSalvos[i];
-
-                    if (eq == null)
-                        continue;
-
-                    Console.WriteLine(
-                        "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
-                        eq.id, eq.nome, eq.precoAquisicao, eq.dataFabricacao
-                    );
-                }
-
-                Console.Write("Digite o ID que deseja editar: ");
-                int idSelecionado = Convert.ToInt32(Console.ReadLine());
-
-                Console.Write("Digite o nome do equipamento: ");
-                string nome = Console.ReadLine();
-
-                Console.Write("Digite o preco de aquisicao do equipamento: ");
-                decimal precoAquisicao = Convert.ToDecimal(Console.ReadLine());
-
-                Console.Write("Digite a data de fabricacao do equipamento: ");
-                DateTime dataFabricacao = DateTime.Parse(Console.ReadLine());
-
-                for (int i = 0; i < equipamentosSalvos.Length; i++)
-                {
-                    Equipamento equipamentoSelecionado = equipamentosSalvos[i];
-
-                    if (equipamentoSelecionado == null)
-                        continue;
-
-                    if (equipamentosSalvos[i].id == idSelecionado)
-                    {
-                        equipamentoSelecionado.nome = nome;
-                        equipamentoSelecionado.precoAquisicao = precoAquisicao;
-                        equipamentoSelecionado.dataFabricacao = dataFabricacao;
-                        break;
-                    }
-                }
-
-                Console.WriteLine($"O equipamento{nome} foi editado com sucesso.");
-            }
-
-            else if (opcaoMenu == "3")
-            {
-
-                Console.WriteLine("---------------------------------");
-                Console.WriteLine("Exclusão de Equipamentos");
-                Console.WriteLine("---------------------------------");
-
-                Console.WriteLine(
-          "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
-          "Id", "Nome", "Preco de Aquisicao", "Data de Fabricacao"
-        );
-
-                for (int i = 0; i < equipamentosSalvos.Length; i++)
-                {
-                    Equipamento eq = equipamentosSalvos[i];
-
-                    if (eq == null)
-                        continue;
-
-                    Console.WriteLine(
-                        "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
-                        eq.id, eq.nome, eq.precoAquisicao, eq.dataFabricacao
-                    );
-                }
-
-                Console.Write("Digite o ID que deseja excluir: ");
-                int idSelecionado = Convert.ToInt32(Console.ReadLine());
-
-                for (int i = 0; i < equipamentosSalvos.Length; i++)
-                {
-                    Equipamento equipamentoSelecionado = equipamentosSalvos[i];
-
-                    if (equipamentoSelecionado == null)
-                        continue;
-
-                    if (equipamentoSelecionado.id == idSelecionado)
-                    {
-                        equipamentosSalvos[i] = null;
-                    }
-
-                    Console.WriteLine($"O equipamento foi excluido com sucesso.");
-                }
-            }
-
-            else if (opcaoMenu == "4")
-            {
-                Console.WriteLine("---------------------------------");
-                Console.WriteLine("Visualizão de Equipamentos");
-                Console.WriteLine("---------------------------------");
-
-                Console.WriteLine(
-                    "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
-                    "Id", "Nome", "Preco de Aquisicao", "Data de Fabricacao"
-                );
-
-                for (int i = 0; i < equipamentosSalvos.Length; i++)
-                {
-                    Equipamento eq = equipamentosSalvos[i];
-
-                    if (eq == null)
-                        continue;
-
-                    Console.WriteLine(
-                        "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
-                        eq.id, eq.nome, eq.precoAquisicao, eq.dataFabricacao
-                    );
-                }
-
-                Console.WriteLine($"Digite ENTER para continuar...");
-                Console.ReadLine();
-
-            }
+            Console.Clear();
+            break;
         }
+
+        if (opcaoMenu == "1")
+            telaEquipamento.Cadastrar();
+
+        else if (opcaoMenu == "2")
+            telaEquipamento.Editar();
+
+        else if (opcaoMenu == "3")
+            telaEquipamento.Excluir();
+
+        else if (opcaoMenu == "4")
+            telaEquipamento.VisualizarTodos();
     }
+
+
 
     else if (opcaoMenuPrincipal == "2")
     {
-        //Console.Clear();
+        Console.Clear();
         Console.WriteLine("---------------------------------");
         Console.WriteLine("Gestão de Chamados");
         Console.WriteLine("---------------------------------");
@@ -229,15 +64,15 @@ while (true)
         Console.WriteLine("S - Sair");
         Console.WriteLine("---------------------------------");
         Console.Write("> ");
-        string? opcaoMenu = Console.ReadLine()?.ToUpper();
+        string? opcaoMenuChamados = Console.ReadLine()?.ToUpper();
 
-        if (opcaoMenu == "S")
+        if (opcaoMenuChamados == "S")
         {
             Console.Clear();
             break;
         }
 
-        if (opcaoMenu == "1")
+        if (opcaoMenuChamados == "1")
         {
             Console.WriteLine("---------------------------------");
             Console.WriteLine("Cadastro do Chamado");
@@ -261,9 +96,9 @@ while (true)
                 "Id", "Nome", "Preco de Aquisicao", "Data de Fabricacao"
             );
 
-            for (int i = 0; i < equipamentosSalvos.Length; i++)
+            for (int i = 0; i < telaEquipamento.equipamentosSalvos.Length; i++)
             {
-                Equipamento eq = equipamentosSalvos[i];
+                Equipamento eq = telaEquipamento.equipamentosSalvos[i];
 
                 if (eq == null)
                     continue;
@@ -280,9 +115,9 @@ while (true)
 
             Equipamento equipamentoSelecionado = null;
 
-            for (int i = 0; i < equipamentosSalvos.Length; i++)
+            for (int i = 0; i < telaEquipamento.equipamentosSalvos.Length; i++)
             {
-                Equipamento eq = equipamentosSalvos[i];
+                Equipamento eq = telaEquipamento.equipamentosSalvos[i];
 
                 if (eq == null)
                     continue;
@@ -311,7 +146,7 @@ while (true)
             Console.ReadLine();
         }
 
-        if (opcaoMenu == "2")
+        if (opcaoMenuChamados == "2")
         {
             Console.WriteLine("---------------------------------");
             Console.WriteLine("Edicao de Chamado");
@@ -358,7 +193,7 @@ while (true)
                 if (chamadoSelecionado == null)
                     continue;
 
-                if (equipamentosSalvos[i].id == idSelecionado)
+                if (telaEquipamento.equipamentosSalvos[i].id == idSelecionado)
                 {
                     chamadoSelecionado.titulo = titulo;
                     chamadoSelecionado.descricao = descricao;
@@ -368,7 +203,7 @@ while (true)
             }
         }
 
-        if (opcaoMenu == "3")
+        if (opcaoMenuChamados == "3")
         {
             Console.WriteLine("---------------------------------");
             Console.WriteLine("Exclusao de Chamados");
@@ -412,7 +247,7 @@ while (true)
             }
         }
 
-        else if (opcaoMenu == "4")
+        else if (opcaoMenuChamados == "4")
         {
             Console.WriteLine("---------------------------------");
             Console.WriteLine("Visualizão de Chamados");

@@ -1,7 +1,8 @@
 using System;
 using System.Data.Common;
+using GestaoDeEquipamentos.ConsoleApp.Dominio;
 
-namespace GestaoDeEquipamentos.ConsoleApp;
+namespace GestaoDeEquipamentos.ConsoleAp.Dominio;
 
 public class Chamados
 {
