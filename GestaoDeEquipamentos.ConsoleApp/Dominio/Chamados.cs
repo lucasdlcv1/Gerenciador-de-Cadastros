@@ -2,7 +2,7 @@ using System;
 using System.Data.Common;
 using GestaoDeEquipamentos.ConsoleApp.Dominio;
 
-namespace GestaoDeEquipamentos.ConsoleAp.Dominio;
+namespace GestaoDeEquipamentos.ConsoleApp.Dominio;
 
 public class Chamados
 {

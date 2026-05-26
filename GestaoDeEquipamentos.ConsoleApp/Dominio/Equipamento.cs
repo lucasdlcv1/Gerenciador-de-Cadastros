@@ -1,4 +1,5 @@
 using System;
+using GestaoDeEquipamentos.ConsoleApp.Dominio;
 
 namespace GestaoDeEquipamentos.ConsoleApp.Dominio;
 

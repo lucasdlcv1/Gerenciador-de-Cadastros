@@ -1,11 +1,11 @@
 using GestaoDeEquipamentos.ConsoleApp.Dominio;
+using GestaoDeEquipamentos.ConsoleApp.Infraestrutura;
 
 namespace GestaoDeEquipamentos.ConsoleApp.Apresentacao;
 
 public class telaEquipamento
 {
-    public int ContadordeIDEquipamentos = 1;
-    public Equipamento[] equipamentosSalvos = new Equipamento[100];
+    public RepositorioEquipameto repositorioEquipameto;
     public string? obterOpcaoMenu()
     {
         Console.Clear();
@@ -24,8 +24,6 @@ public class telaEquipamento
         return opcaoMenu;
     }
 
-
-
     public void Cadastrar()
     {
         Console.WriteLine("---------------------------------");
@@ -41,22 +39,14 @@ public class telaEquipamento
         DateTime dataFabricacao = DateTime.Parse(Console.ReadLine());
 
         Equipamento equipamento = new Equipamento();
-        equipamento.id = ContadordeIDEquipamentos++;
         equipamento.nome = nome;
         equipamento.precoAquisicao = precoAquisicao;
         equipamento.dataFabricacao = dataFabricacao;
 
-        for (int i = 0; i < equipamentosSalvos.Length; i++)
-        {
-            if (equipamentosSalvos[i] == null)
-            {
-                equipamentosSalvos[i] = equipamento;
-                break;
-            }
+        repositorioEquipameto.Cadastrar(equipamento);
 
-            Console.WriteLine($"O equipamento{equipamento.nome} foi cadastrado com sucesso.");
-            Console.ReadLine();
-        }
+        Console.WriteLine($"O equipamento{equipamento.nome} foi cadastrado com sucesso.");
+        Console.ReadLine();
     }
 
     public void Editar()
@@ -64,6 +54,8 @@ public class telaEquipamento
         Console.WriteLine("---------------------------------");
         Console.WriteLine("Edicão de Equipamentos");
         Console.WriteLine("---------------------------------");
+
+        Equipamento[] equipamentosSalvos = repositorioEquipameto.SelecionarTodos();
 
         Console.WriteLine(
     "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
@@ -95,21 +87,12 @@ public class telaEquipamento
         Console.Write("Digite a data de fabricacao do equipamento: ");
         DateTime dataFabricacao = DateTime.Parse(Console.ReadLine());
 
-        for (int i = 0; i < equipamentosSalvos.Length; i++)
-        {
-            Equipamento equipamentoSelecionado = equipamentosSalvos[i];
+        Equipamento equipamentoAtualizado = new Equipamento();
+        equipamentoAtualizado.nome = nome;
+        equipamentoAtualizado.precoAquisicao = precoAquisicao;
+        equipamentoAtualizado.dataFabricacao = dataFabricacao;
 
-            if (equipamentoSelecionado == null)
-                continue;
-
-            if (equipamentosSalvos[i].id == idSelecionado)
-            {
-                equipamentoSelecionado.nome = nome;
-                equipamentoSelecionado.precoAquisicao = precoAquisicao;
-                equipamentoSelecionado.dataFabricacao = dataFabricacao;
-                break;
-            }
-        }
+        repositorioEquipameto.Editar(idSelecionado, equipamentoAtualizado);
 
         Console.WriteLine($"O equipamento{nome} foi editado com sucesso.");
         Console.ReadLine();
@@ -121,6 +104,8 @@ public class telaEquipamento
         Console.WriteLine("---------------------------------");
         Console.WriteLine("Exclusão de Equipamentos");
         Console.WriteLine("---------------------------------");
+
+        Equipamento[] equipamentosSalvos = repositorioEquipameto.SelecionarTodos();
 
         Console.WriteLine(
   "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
@@ -143,21 +128,11 @@ public class telaEquipamento
         Console.Write("Digite o ID que deseja excluir: ");
         int idSelecionado = Convert.ToInt32(Console.ReadLine());
 
-        for (int i = 0; i < equipamentosSalvos.Length; i++)
-        {
-            Equipamento equipamentoSelecionado = equipamentosSalvos[i];
+        repositorioEquipameto.Excluir(idSelecionado);
 
-            if (equipamentoSelecionado == null)
-                continue;
+        Console.WriteLine($"O equipamento foi excluido com sucesso.");
+        Console.ReadLine();
 
-            if (equipamentoSelecionado.id == idSelecionado)
-            {
-                equipamentosSalvos[i] = null;
-            }
-
-            Console.WriteLine($"O equipamento foi excluido com sucesso.");
-            Console.ReadLine();
-        }
     }
 
     public void VisualizarTodos()
@@ -165,6 +140,8 @@ public class telaEquipamento
         Console.WriteLine("---------------------------------");
         Console.WriteLine("Visualizão de Equipamentos");
         Console.WriteLine("---------------------------------");
+
+        Equipamento[] equipamentosSalvos = repositorioEquipameto.SelecionarTodos();
 
         Console.WriteLine(
             "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
