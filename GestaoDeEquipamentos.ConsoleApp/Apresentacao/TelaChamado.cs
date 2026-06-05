@@ -38,7 +38,6 @@ public class TelaChamado
         Console.Write("Digite a descricao do chamado: ");
         string descricao = Console.ReadLine();
 
-        DateTime dataAbertura = DateTime.Now;
 
         // visualizar os equipamentos
 
@@ -60,7 +59,7 @@ public class TelaChamado
 
             Console.WriteLine(
                 "{0, -7} | {1, -15} | {2, -20} | {3, -15}",
-                eq.id, eq.nome, eq.precoAquisicao, eq.dataFabricacao
+                eq.Id, eq.Nome, eq.PrecoAquisicao, eq.DataFabricacao
             );
         }
         Console.WriteLine("---------------------------------");
@@ -77,21 +76,17 @@ public class TelaChamado
             if (eq == null)
                 continue;
 
-            if (eq.id == idEquipamentoSelecionado)
+            if (eq.Id == idEquipamentoSelecionado)
                 equipamentoSelecionado = eq;
             break;
         }
 
-        Chamados novoChamado = new Chamados();
-        novoChamado.titulo = titulo;
-        novoChamado.descricao = descricao;
-        novoChamado.dataAbertura = dataAbertura;
-        novoChamado.equipamento = equipamentoSelecionado;
+        Chamados novoChamado = new Chamados(titulo, descricao, equipamentoSelecionado);
 
         repositorioChamado.Cadastrar(novoChamado);
 
 
-        Console.WriteLine($"O chamado {novoChamado.titulo} foi cadastrado com sucesso.");
+        Console.WriteLine($"O chamado {novoChamado.Titulo} foi cadastrado com sucesso.");
         Console.ReadLine();
     }
     public void Editar()
@@ -117,7 +112,7 @@ public class TelaChamado
 
             Console.WriteLine(
                 "{0, -7} | {1, -15} | {2, -30} | {3, -20} | {4, -15}",
-                ch.id, ch.titulo, ch.descricao, ch.dataAbertura, ch.equipamento.nome
+                ch.Id, ch.Titulo, ch.Descricao, ch.DataAbertura, ch.Equipamento.Nome
             );
         }
 
@@ -146,16 +141,13 @@ public class TelaChamado
             if (eq == null)
                 continue;
 
-            if (eq.id == idEquipamentoSelecionado)
+            if (eq.Id == idEquipamentoSelecionado)
             {
                 equipamentoSelecionado = eq;
                 break;
             }
         }
-        Chamados chamadoAtualizado = new Chamados();
-        chamadoAtualizado.titulo = titulo;
-        chamadoAtualizado.descricao = descricao;
-        chamadoAtualizado.equipamento = equipamentoSelecionado;
+        Chamados chamadoAtualizado = new Chamados(titulo, descricao, equipamentoSelecionado);
 
         repositorioChamado.Editar(idSelecionado, chamadoAtualizado);
 
@@ -185,7 +177,7 @@ public class TelaChamado
 
             Console.WriteLine(
                 "{0, -7} | {1, -15} | {2, -30} | {3, -20} | {4, -15}",
-                ch.id, ch.titulo, ch.descricao, ch.dataAbertura, ch.equipamento.nome
+                ch.Id, ch.Titulo, ch.Descricao, ch.DataAbertura, ch.Equipamento.Nome
             );
         }
 
@@ -220,7 +212,7 @@ public class TelaChamado
 
             Console.WriteLine(
                 "{0, -7} | {1, -15} | {2, -30} | {3, -20} | {4, -15}",
-                ch.id, ch.titulo, ch.descricao, ch.dataAbertura, ch.equipamento.nome
+                ch.Id, ch.Titulo, ch.Descricao, ch.DataAbertura, ch.Equipamento.Nome
             );
         }
 

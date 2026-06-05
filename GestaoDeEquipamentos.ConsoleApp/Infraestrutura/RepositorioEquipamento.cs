@@ -5,12 +5,10 @@ namespace GestaoDeEquipamentos.ConsoleApp.Infraestrutura;
 public class RepositorioEquipameto // armazem
 {
 
-    public int ContadordeIDEquipamentos = 1;
     private Equipamento[] equipamentosSalvos = new Equipamento[100];
 
     public void Cadastrar(Equipamento novoEquipamento)
     {
-        novoEquipamento.id = ContadordeIDEquipamentos++;
 
         for (int i = 0; i < equipamentosSalvos.Length; i++)
         {
@@ -32,11 +30,9 @@ public class RepositorioEquipameto // armazem
             if (equipamentoSelecionado == null)
                 continue;
 
-            if (equipamentosSalvos[i].id == idSelecionado)
+            if (equipamentosSalvos[i].Id == idSelecionado)
             {
-                equipamentoSelecionado.nome = equipamentoAtualizado.nome;
-                equipamentoSelecionado.precoAquisicao = equipamentoAtualizado.precoAquisicao;
-                equipamentoSelecionado.dataFabricacao = equipamentoAtualizado.dataFabricacao;
+                equipamentoSelecionado.Atualizar(equipamentoAtualizado.Nome, equipamentoAtualizado.PrecoAquisicao, equipamentoAtualizado.DataFabricacao);
                 break;
             }
         }
@@ -51,7 +47,7 @@ public class RepositorioEquipameto // armazem
             if (equipamentoSelecionado == null)
                 continue;
 
-            if (equipamentoSelecionado.id == idSelecionado)
+            if (equipamentoSelecionado.Id == idSelecionado)
             {
                 equipamentosSalvos[i] = null;
             }

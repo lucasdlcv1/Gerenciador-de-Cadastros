@@ -4,11 +4,9 @@ namespace GestaoDeEquipamentos.ConsoleApp.Infraestrutura;
 
 public class RepositorioChamado
 {
-    private int contadorIDChamados = 1;
     private Chamados[] chamadosSalvos = new Chamados[100];
     public void Cadastrar(Chamados novoChamado)
     {
-        novoChamado.id = contadorIDChamados++;
 
         for (int i = 0; i < chamadosSalvos.Length; i++)
         {
@@ -28,11 +26,9 @@ public class RepositorioChamado
             if (chamadoSelecionado == null)
                 continue;
 
-            if (chamadoSelecionado.id == idSelecionado)
+            if (chamadoSelecionado.Id == idSelecionado)
             {
-                chamadoSelecionado.titulo = chamadoAtualizado.titulo;
-                chamadoSelecionado.descricao = chamadoAtualizado.descricao;
-                chamadoSelecionado.equipamento = chamadoAtualizado.equipamento;
+                chamadoSelecionado.Atualizar(chamadoAtualizado.Titulo, chamadoAtualizado.Descricao, chamadoAtualizado.Equipamento);
                 break;
             }
         }
@@ -47,7 +43,7 @@ public class RepositorioChamado
             if (ch == null)
                 continue;
 
-            if (ch.id == chamadoSelecionado)
+            if (ch.Id == chamadoSelecionado)
             {
                 chamadosSalvos[i] = null;
             }
